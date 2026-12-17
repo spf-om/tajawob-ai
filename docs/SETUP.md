@@ -8,6 +8,14 @@
 5. اختر خطة Blaze إذا تطلب نشر Cloud Functions أو استخدام الخدمات المدفوعة ذلك؛ راجع التكاليف قبل التفعيل.
 
 ## 2. إعداد صلاحية المدير
+أنشئ صلاحية المدير من بيئة موثوقة بعد الحصول على UID للحساب:
+\`\`\`bash
+cd functions
+GOOGLE_APPLICATION_CREDENTIALS=/secure/path/service-account.json node scripts/set-admin.js FIREBASE_AUTH_UID
+\`\`\`
+ثم سجّل الخروج والدخول مجدداً حتى يتم تحديث Custom Claims.
+
+
 تستخدم لوحة الإدارة Firebase custom claim باسم `admin=true`. لا يكفي إخفاء زر الإدارة في الواجهة؛ التحقق يتم أيضاً داخل الخادم وقواعد Firestore.
 بعد إعداد حساب المدير، عيّن الصلاحية من بيئة موثوقة باستخدام Firebase Admin SDK:
 ```js
