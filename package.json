@@ -4,7 +4,10 @@
   "scripts": {
     "serve": "firebase emulators:start",
     "deploy": "firebase deploy",
-    "lint:functions": "npm --prefix functions run lint"
+    "lint:functions": "npm --prefix functions run lint",
+    "validate:responses": "node scripts/validate-responses.js"
   },
-  "devDependencies": { "firebase-tools": "^14.0.0" }
+  "devDependencies": {
+    "firebase-tools": "^14.0.0"
+  }
 }
