@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c36"><title>مساعد تجاوب | صندوق الحماية الاجتماعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">ت</div><div><strong>مساعد تجاوب</strong><small>صندوق الحماية الاجتماعية</small></div></div>
+  <div class="side-label">مساحة العمل</div>
+  <button class="nav-item active" id="chatNav"> <span>✦</span> المساعد الذكي</button>
+  <button class="nav-item hidden" id="adminNav"><span>⚙</span> إدارة قاعدة الردود</button>
+  <div class="sidebar-bottom"><div class="status-dot"></div><span>قاعدة المعرفة المعتمدة</span><button id="logoutBtn" class="logout hidden">تسجيل الخروج</button></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><span class="eyebrow">المنصة الداخلية للمعرفة</span><h1 id="pageTitle">المساعد الذكي</h1></div><div class="user-area"><span id="userEmail"></span><span class="avatar">م</span></div></header>
+  <section id="loginView" class="login-wrap">
+    <div class="login-card"><div class="login-icon">✦</div><h2>مرحباً بك</h2><p>سجّل الدخول للوصول إلى مساعد تجاوب الذكي.</p>
+    <form id="loginForm"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required placeholder="name@spf.gov.om"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"><button class="primary-btn" type="submit">تسجيل الدخول</button><div id="loginError" class="error"></div></form></div>
+  </section>
+  <section id="chatView" class="workspace hidden">
+    <div class="welcome"><div class="welcome-symbol">✦</div><div><h2>كيف يمكنني مساعدتك اليوم؟</h2><p>اكتب استفسارك، وسأبحث في الردود النموذجية المعتمدة لصندوق الحماية الاجتماعية.</p></div></div>
+    <div id="messages" class="messages"><div class="assistant-message"><div class="message-avatar">ت</div><div class="bubble"><strong>مساعد تجاوب</strong><p>مرحباً بك. أستطيع مساعدتك في العثور على الرد المناسب وصياغته بالاستناد إلى قاعدة الردود المعتمدة.</p></div></div></div>
+    <form id="chatForm" class="composer"><textarea id="question" rows="1" placeholder="اكتب استفسارك هنا..." required></textarea><button id="sendBtn" type="submit" aria-label="إرسال">إرسال <span>←</span></button></form>
+    <p class="disclaimer">تُبنى الإجابات على قاعدة الردود المعتمدة. يرجى مراجعة الرد قبل استخدامه في التواصل الرسمي.</p>
+  </section>
+  <section id="adminView" class="admin-view hidden">
+    <div class="admin-card"><div><span class="eyebrow">إدارة المحتوى</span><h2>قاعدة الردود النموذجية</h2><p>استيراد النسخة المنشورة من مستودع الردود إلى قاعدة المعرفة المركزية.</p></div>
+      <div class="stats"><div><strong id="dbCount">—</strong><span>رد في قاعدة المعرفة</span></div><div><strong id="dbUpdated">—</strong><span>آخر تحديث للمزامنة</span></div></div>
+      <div class="import-panel"><div><strong>استيراد النسخة المعتمدة</strong><p>سيتم استيراد ملف البيانات المرفق داخل هذا المشروع كما هو، مع تحديث السجلات المطابقة لأرقامها.</p></div><button id="importBtn" class="primary-btn">استيراد الردود الآن</button></div>
+      <div id="adminMessage" class="notice"></div>
+    </div>
+  </section>
+</main>
+</div>
+<script type="module" src="/app.js"></script>
+</body></html>
