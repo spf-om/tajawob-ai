@@ -10,7 +10,7 @@ const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-4-5-20250929";
 
 function cors(req,res){
   const origin=req.headers.origin||"";
-  const allowed=/^https:\/\/[a-z0-9-]+\.web\.app$/.test(origin)||/^https:\/\/[a-z0-9-]+\.firebaseapp\.com$/.test(origin)||/^http:\/\/localhost(:\\d+)?$/.test(origin);
+  const allowed=/^https:\/\/[a-z0-9-]+\.web\.app$/.test(origin)||/^https:\/\/[a-z0-9-]+\.firebaseapp\.com$/.test(origin)||/^http:\/\/localhost(:\d+)?$/.test(origin);
   if(allowed)res.set("Access-Control-Allow-Origin",origin);
   res.set("Vary","Origin");res.set("Access-Control-Allow-Headers","Authorization, Content-Type");res.set("Access-Control-Allow-Methods","POST, OPTIONS");
 }
