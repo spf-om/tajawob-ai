@@ -1,0 +1,12 @@
+{
+  "functions": [{ "source": "functions", "codebase": "default" }],
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "/api/chat", "function": { "functionId": "chat", "region": "me-central1" } },
+      { "source": "/api/admin/**", "function": { "functionId": "admin", "region": "me-central1" } }
+    ]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}

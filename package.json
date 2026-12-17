@@ -1,0 +1,13 @@
+{
+  "name": "tajawob-ai",
+  "private": true,
+  "scripts": {
+    "serve": "firebase emulators:start",
+    "deploy": "firebase deploy",
+    "lint:functions": "npm --prefix functions run lint",
+    "validate:responses": "node scripts/validate-responses.js"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.0.0"
+  }
+}
